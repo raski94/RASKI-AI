@@ -1,0 +1,14 @@
+
+{
+  "name": "raski-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RASKI AI - L'intelligence sans limites.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
