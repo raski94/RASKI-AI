@@ -1,62 +1,38 @@
 export default {
   async fetch(request, env) {
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    };
+    const url = new URL(request.url);
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: cors });
-    }
+    if (url.pathname === "/api/chat" && request.method === "POST") {
+      try {
+        const { message } = await request.json();
 
-    if (request.method !== "POST") {
-      return Response.json(
-        { message: "RASKI AI est en ligne !" },
-        { headers: cors }
-      );
-    }
-
-    try {
-      const { message } = await request.json();
-
-      if (!message || typeof message !== "string") {
-        return Response.json(
-          { error: "Écris un message." },
-          { status: 400, headers: cors }
-        );
-      }
-
-      if (!env.AI) {
-        return Response.json(
-          { error: "Le moteur IA n'est pas encore connecté." },
-          { status: 503, headers: cors }
-        );
-      }
-
-      const result = await env.AI.run(
-        "@cf/meta/llama-3.1-8b-instruct",
-        {
-          messages: [
-            {
-              role: "system",
-              content: "Tu es RASKI AI, un assistant intelligent. Réponds en français, clairement et utilement."
-            },
-            { role: "user", content: message }
-          ]
+        if (!message || typeof message !== "string") {
+          return Response.json({ error: "Message vide." }, { status: 400 });
         }
-      );
 
-      return Response.json(
-        { reply: result.response || "Aucune réponse reçue." },
-        { headers: cors }
-      );
+        const result = await env.AI.run(
+          "@cf/meta/llama-3.1-8b-instruct",
+          {
+            messages: [
+              {
+                role: "system",
+                content: "Tu es RASKI AI, un assistant intelligent. Réponds en français."
+              },
+              { role: "user", content: message }
+            ]
+          }
+        );
 
-    } catch (error) {
-      return Response.json(
-        { error: "Erreur du moteur IA. Réessaie plus tard." },
-        { status: 500, headers: cors }
-      );
+        return Response.json({
+          reply: result.response || "Aucune réponse reçue."
+        });
+      } catch (error) {
+        return Response.json({
+          error: "Le moteur IA n'est pas disponible. Vérifie sa configuration Cloudflare."
+        }, { status: 500 });
+      }
     }
+
+    return env.ASSETS.fetch(request);
   }
 };
