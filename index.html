@@ -2,65 +2,116 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>RASKI AI — L'intelligence sans limites</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="RASKI AI - L'intelligence sans limites.">
+  <title>RASKI AI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><span>R</span> RASKI <b>AI</b></div>
-    <button class="new-chat" onclick="newChat()">＋ Nouveau chat</button>
-    <div class="side-label">ESPACE DE TRAVAIL</div>
-    <button class="side-btn" onclick="showFeature('Recherche Internet')">⌕ Recherche Internet</button>
-    <button class="side-btn" onclick="showFeature('Génération d’images')">▧ Générer une image</button>
-    <button class="side-btn" onclick="showFeature('Analyse de fichiers')">▤ Analyser un fichier</button>
-    <button class="side-btn" onclick="showFeature('Assistant vocal')">♬ Assistant vocal</button>
-    <div class="side-label">HISTORIQUE</div>
-    <div id="history" class="history"></div>
-    <div class="profile"> <div class="avatar">R</div><div><b>RASKI AI</b><small>Assistant intelligent</small></div></div>
-  </aside>
-
-  <main class="main">
-    <header>
-      <button class="menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-      <div class="topbrand">RASKI <span>AI</span></div>
-      <button class="settings" onclick="showFeature('Paramètres')">⚙</button>
-    </header>
-
-    <section class="welcome" id="welcome">
-      <div class="orb">R</div>
-      <div class="eyebrow">VOTRE INTELLIGENCE ARTIFICIELLE</div>
-      <h1>Bonjour, bienvenue sur<br><span>RASKI AI.</span></h1>
-      <p>Que souhaitez-vous accomplir aujourd'hui ?</p>
-      <div class="suggestions">
-        <button onclick="suggest('Quelle météo fait-il à Reims ?')">☀ Météo en direct</button>
-        <button onclick="suggest('Explique-moi une nouvelle technologie')">⌕ Recherche Internet</button>
-        <button onclick="showFeature('Génération d’images')">▧ Créer une image</button>
-        <button onclick="showFeature('Analyse de fichiers')">▤ Analyser un fichier</button>
-      </div>
-    </section>
-
-    <section class="messages" id="messages"></section>
-
-    <section class="composer-area">
-      <div class="composer">
-        <textarea id="prompt" rows="1" placeholder="Écris ton message à RASKI AI..." onkeydown="handleKey(event)"></textarea>
-        <div class="tools">
-          <div class="tool-left">
-            <label class="tool" title="Importer un fichier">＋<input type="file" id="file" hidden onchange="attachFile(this)"></label>
-            <button class="tool" onclick="showFeature('Recherche Internet')">⌕</button>
-            <button class="tool" onclick="showFeature('Génération d’images')">▧</button>
-          </div>
-          <button class="send" id="send" onclick="sendMessage()">➤</button>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">R</div>
+        <div>
+          <h2>RASKI <span>AI</span></h2>
+          <small>L'intelligence sans limites.</small>
         </div>
       </div>
-      <p class="disclaimer">RASKI AI peut parfois se tromper. Vérifiez les informations importantes.</p>
-    </section>
-  </main>
-</div>
-<script src="app.js"></script>
+
+      <button class="new-chat" id="newChat">＋ Nouvelle discussion</button>
+
+      <nav class="navigation">
+        <button class="nav-item active" data-feature="chat">✦ <span>Assistant IA</span></button>
+        <button class="nav-item" data-feature="image">▧ <span>Créer une image</span></button>
+        <button class="nav-item" data-feature="edit">✎ <span>Modifier une image</span></button>
+        <button class="nav-item" data-feature="files">▤ <span>Analyser un document</span></button>
+        <button class="nav-item" data-feature="search">⌕ <span>Recherche Internet</span></button>
+        <button class="nav-item" data-feature="weather">☼ <span>Météo</span></button>
+        <button class="nav-item" data-feature="voice">♫ <span>Mode vocal</span></button>
+      </nav>
+
+      <div class="history">
+        <h3>HISTORIQUE</h3>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="account">
+          <div class="avatar">R</div>
+          <div>
+            <strong>RASKI AI</strong>
+            <small>Version gratuite</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button" aria-label="Menu">☰</button>
+        <div class="top-title">RASKI <span>AI</span></div>
+        <div class="status"><i></i> En ligne</div>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol">✦</div>
+          <p class="eyebrow">TON ASSISTANT INTELLIGENT</p>
+          <h1>Bonjour, bienvenue sur <span>RASKI AI</span></h1>
+          <p class="welcome-description">
+            Que veux-tu faire aujourd'hui ?
+          </p>
+
+          <div class="quick-actions">
+            <button data-feature="image">▧<span>Créer une image</span></button>
+            <button data-feature="edit">✎<span>Modifier une photo</span></button>
+            <button data-feature="files">▤<span>Analyser un document</span></button>
+            <button data-feature="search">⌕<span>Faire une recherche</span></button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <section class="feature-panel" id="featurePanel" hidden>
+          <div class="feature-heading">
+            <span class="feature-icon" id="featureIcon">✦</span>
+            <div>
+              <h2 id="featureTitle">Créer une image</h2>
+              <p id="featureDescription">Donne vie à tes idées.</p>
+            </div>
+          </div>
+
+          <div id="featureContent"></div>
+        </section>
+
+        <div class="composer-area">
+          <div class="attachment-preview" id="attachmentPreview" hidden></div>
+
+          <form class="composer" id="chatForm">
+            <label class="attach-button" for="fileInput" title="Joindre un fichier">＋</label>
+            <input id="fileInput" type="file" hidden
+              accept="image/*,.pdf,.txt,.doc,.docx,.csv,.json">
+
+            <textarea id="messageInput" rows="1"
+              placeholder="Écris ton message à RASKI AI..."
+              aria-label="Ton message"></textarea>
+
+            <button type="button" class="voice-button" id="voiceButton"
+              title="Dicter un message">🎙</button>
+            <button type="submit" class="send-button" id="sendButton"
+              aria-label="Envoyer">➤</button>
+          </form>
+
+          <p class="disclaimer">
+            RASKI AI peut parfois se tromper. Vérifie les informations importantes.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
