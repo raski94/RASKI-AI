@@ -1,60 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RASKI AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #333;font-size:25px;font-weight:bold}
-.gold{color:#d6ad55}
-main{max-width:800px;margin:45px auto;padding:20px}
-h1{font-size:34px}
-p{color:#aaa}
-.chat{background:#151515;border:1px solid #333;border-radius:18px;padding:20px;margin-top:30px}
-#messages{min-height:180px;max-height:400px;overflow:auto;white-space:pre-wrap;line-height:1.6}
-textarea{width:100%;height:90px;background:#080808;color:white;border:1px solid #444;border-radius:10px;padding:13px;font-size:16px}
-button{background:#d6ad55;border:0;padding:14px 22px;border-radius:10px;font-weight:bold;margin-top:12px}
-button:disabled{opacity:.5}
-</style>
+<meta name="theme-color" content="#080808">
+<title>RASKI AI — L'intelligence sans limites</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>RASKI <span class="gold">AI</span></header>
-<main>
-<h1>Bienvenue sur <span class="gold">RASKI AI</span></h1>
-<p>L'intelligence sans limites.</p>
-<div class="chat">
-<h2>✦ Assistant RASKI</h2>
-<div id="messages">Bonjour ! Je suis RASKI AI. Pose-moi une question.</div>
-<textarea id="question" placeholder="Écris ton message..."></textarea>
-<button id="send" onclick="sendMessage()">Envoyer</button>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span>R</span> RASKI <b>AI</b></div>
+    <button class="new-chat" onclick="newChat()">＋ Nouveau chat</button>
+    <div class="side-label">ESPACE DE TRAVAIL</div>
+    <button class="side-btn" onclick="showFeature('Recherche Internet')">⌕ Recherche Internet</button>
+    <button class="side-btn" onclick="showFeature('Génération d’images')">▧ Générer une image</button>
+    <button class="side-btn" onclick="showFeature('Analyse de fichiers')">▤ Analyser un fichier</button>
+    <button class="side-btn" onclick="showFeature('Assistant vocal')">♬ Assistant vocal</button>
+    <div class="side-label">HISTORIQUE</div>
+    <div id="history" class="history"></div>
+    <div class="profile"> <div class="avatar">R</div><div><b>RASKI AI</b><small>Assistant intelligent</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <button class="menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="topbrand">RASKI <span>AI</span></div>
+      <button class="settings" onclick="showFeature('Paramètres')">⚙</button>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="orb">R</div>
+      <div class="eyebrow">VOTRE INTELLIGENCE ARTIFICIELLE</div>
+      <h1>Bonjour, bienvenue sur<br><span>RASKI AI.</span></h1>
+      <p>Que souhaitez-vous accomplir aujourd'hui ?</p>
+      <div class="suggestions">
+        <button onclick="suggest('Quelle météo fait-il à Reims ?')">☀ Météo en direct</button>
+        <button onclick="suggest('Explique-moi une nouvelle technologie')">⌕ Recherche Internet</button>
+        <button onclick="showFeature('Génération d’images')">▧ Créer une image</button>
+        <button onclick="showFeature('Analyse de fichiers')">▤ Analyser un fichier</button>
+      </div>
+    </section>
+
+    <section class="messages" id="messages"></section>
+
+    <section class="composer-area">
+      <div class="composer">
+        <textarea id="prompt" rows="1" placeholder="Écris ton message à RASKI AI..." onkeydown="handleKey(event)"></textarea>
+        <div class="tools">
+          <div class="tool-left">
+            <label class="tool" title="Importer un fichier">＋<input type="file" id="file" hidden onchange="attachFile(this)"></label>
+            <button class="tool" onclick="showFeature('Recherche Internet')">⌕</button>
+            <button class="tool" onclick="showFeature('Génération d’images')">▧</button>
+          </div>
+          <button class="send" id="send" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+      <p class="disclaimer">RASKI AI peut parfois se tromper. Vérifiez les informations importantes.</p>
+    </section>
+  </main>
 </div>
-</main>
-<script>
-async function sendMessage(){
-const input=document.getElementById("question");
-const messages=document.getElementById("messages");
-const button=document.getElementById("send");
-const message=input.value.trim();
-if(!message)return;
-messages.textContent+="\n\nVous : "+message+"\n\nRASKI AI : Réponse en cours...";
-input.value="";
-button.disabled=true;
-try{
-const response=await fetch("/api/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message})
-});
-const data=await response.json();
-messages.textContent=messages.textContent.replace("Réponse en cours...",data.reply||data.error||"Erreur.");
-}catch(e){
-messages.textContent=messages.textContent.replace("Réponse en cours...","Serveur indisponible. Le moteur doit encore être connecté.");
-}
-button.disabled=false;
-messages.scrollTop=messages.scrollHeight;
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
